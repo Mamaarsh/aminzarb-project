@@ -1,0 +1,53 @@
+@import "tailwindcss";
+
+*{
+  box-sizing: border-box;
+  scroll-behavior: smooth;
+}
+
+:root {
+  --background: #FEFDFE;
+  --foreground: #000000;
+  --bg-navbar : #FEFDFE;
+  --div-white: var(--color-gray-700);
+}
+html[data-theme="dark"], html.dark {
+  --background: #FEFDFE;
+  --foreground: #000000;
+  --bg-navbar : #FEFDFE;
+  --div-white: #ffffff;
+}
+
+body {
+  background: var(--background);
+  color: var(--foreground);
+  direction: rtl;
+  text-align: right;
+}
+
+.bg-navbar {
+  background-color: var(--bg-navbar);
+}
+
+.bg-div-white {
+  background-color: var(--div-white);
+}
+
+
+/* Swiper Style */
+
+.swiper-button-next::after,
+.swiper-button-prev::after {
+  display: none !important;
+}
+
+.swiper-pagination-bullet {
+  background-color: #D7C2E0 !important;
+  opacity: 1 !important;
+  width: 16px !important;
+  height: 16px !important;
+}
+
+.swiper-pagination-bullet-active {
+  background-color: #31173E !important;
+}

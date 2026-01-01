@@ -1,0 +1,211 @@
+/* eslint-disable react/prop-types */
+// Argon Dashboard 2 MUI components
+import ArgonBox from "components/ArgonBox";
+import ArgonTypography from "components/ArgonTypography";
+import ArgonAvatar from "components/ArgonAvatar";
+import ArgonBadge from "components/ArgonBadge";
+
+// فرض می‌کنیم این کامپوننت‌ها را قبلاً import کرده‌اید
+// Images
+import team2 from "assets/images/team-2.jpg";
+import team3 from "assets/images/team-3.jpg";
+import team4 from "assets/images/team-4.jpg";
+import moment from "jalali-moment";
+import { Link, Navigate } from "react-router-dom";
+import ArgonButton from "components/ArgonButton";
+
+function Author({ image, name, language }) {
+  return (
+    <ArgonBox display="flex" alignItems="center" px={1} py={0.5}>
+      <ArgonBox mr={2}>
+        <ArgonAvatar src={image} alt={name} size="sm" variant="rounded" />
+      </ArgonBox>
+      <ArgonBox display="flex" flexDirection="column">
+        <ArgonTypography variant="button" fontWeight="medium">
+          {name}
+        </ArgonTypography>
+        <ArgonTypography variant="caption" color="secondary">
+          {language}
+        </ArgonTypography>
+      </ArgonBox>
+    </ArgonBox>
+  );
+}
+
+function Function({ job, org }) {
+  return (
+    <ArgonBox display="flex" flexDirection="column">
+      <ArgonTypography variant="caption" fontWeight="medium" color="text">
+        {job}
+      </ArgonTypography>
+      <ArgonTypography variant="caption" color="secondary">
+        {org}
+      </ArgonTypography>
+    </ArgonBox>
+  );
+}
+
+const authorsTableData = {
+  columns: [
+    { name: "index", align: "center", value: "ردیف" },
+    { name: "author", align: "left", value: "نام" },
+    { name: "vip", align: "center", value: "وضعیت دسترسی" },
+    { name: "function", align: "center", value: "وضعیت ویترین" },
+    { name: "status", align: "center", value: "وضعیت فعالیت" },
+    { name: "createdAt", align: "center", value: "تاریخ ساخت" },
+    { name: "updatedAt", align: "center", value: "تاریخ آپدیت" },
+    { name: "action", align: "center", value: "ویرایش" },
+    { name: "delete", align: "center", value: "حذف" },
+
+  ],
+
+};
+
+
+// تابع تبدیل داده‌های JSON به فرمت مورد نظر
+export const tableData = (jsonData) => {
+  console.log({ jsonData });
+
+  return jsonData.sort((a, b) => new Date(b.date) - new Date(a.date)).map((item, index) => {
+    // تعیین وضعیت بر اساس is_active
+    const status = item.is_active ? "فعال" : "غیرفعال";
+    const statusColor = item.is_active ? "success" : "secondary";
+    const featured = item.is_featured ? "ویترین" : "انبار";
+    const featuredColor = item.is_featured ? "primery" : "warning";
+   const vip = item.vip ? "VIP" : "عادی";
+    const vipColor = item.vip ? "primery" : "error";
+
+    // تبدیل تاریخ به فرمت مورد نظر
+    const employedDate = new Date(item.created_at).toLocaleDateString('en-GB'); // فرمت DD/MM/YY
+
+    return {
+      index: (
+        <ArgonTypography variant="caption" color="secondary" fontWeight="medium">
+          {index + 1}
+        </ArgonTypography>
+      ),
+      author: (
+        <Author
+          image={item.image_url}
+          name={item.title}
+          language={item.language}
+        />
+      ),
+      vip: (
+        <ArgonButton sx={{
+          p: 0,
+          m: 0,
+          border: "none",
+          boxShadow: "none"
+        }} >
+
+          <ArgonBadge
+            variant="gradient"
+            badgeContent={vip}
+            color={vipColor}
+            size="xs"
+            container
+          />
+        </ArgonButton>
+      ),
+      function: (
+        <ArgonButton sx={{
+          p: 0,
+          m: 0,
+          border: "none",
+          boxShadow: "none"
+        }} >
+
+          <ArgonBadge
+            variant="gradient"
+            badgeContent={featured}
+            color={featuredColor}
+            size="xs"
+            container
+          />
+        </ArgonButton>
+      ),
+      status: (
+        <ArgonButton sx={{
+          p: 0,
+          m: 0,
+          border: "none",
+          boxShadow: "none"
+        }} >
+
+          <ArgonBadge
+            variant="gradient"
+            badgeContent={status}
+            color={statusColor}
+            size="xs"
+            container
+          />
+        </ArgonButton>
+      ),
+      createdAt: (
+        <ArgonTypography variant="caption" color="secondary" fontWeight="medium">
+          {item.created_at ? moment(item.created_at).locale('fa').format("HH:mm:ss YYYY/MM/DD ") : ""}
+        </ArgonTypography>
+      ),
+      updatedAt: (
+        <ArgonTypography variant="caption" color="secondary" fontWeight="medium">
+          {item.updated_at ? moment(item.updated_at).locale('fa').format("HH:mm:ss YYYY/MM/DD ") : ""}
+        </ArgonTypography>
+      ),
+      action: (
+        <Link to={`edit/${item.unique_id}`}>
+          <ArgonButton sx={{
+            p: 0,
+            m: 0,
+            border: "none",
+            boxShadow: "none"
+          }} >
+
+            <ArgonTypography
+              component="a"
+              variant="caption"
+              color="warning"
+              fontWeight="medium"
+            >
+              Edit
+            </ArgonTypography>
+          </ArgonButton>
+        </Link>
+      ),
+      delete: (
+        <ArgonButton sx={{
+          p: 0,
+          m: 0,
+          border: "none",
+          boxShadow: "none"
+        }} >
+
+          <ArgonTypography
+            component="a"
+            href="#"
+            variant="caption"
+            color="error"
+            fontWeight="medium"
+            onClick={(e) => {
+              e.preventDefault();
+              // اضافه کردن عملیات edit اینجا
+              console.log("Edit item:", item.id);
+            }}
+          >
+            delete
+          </ArgonTypography>
+        </ArgonButton>
+      ),
+    };
+  });
+};
+
+
+// حالا می‌توانید از tableData در کامپوننت‌های مختلف استفاده کنید
+console.log({ tableData });
+
+
+
+export default authorsTableData;
+
+
